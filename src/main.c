@@ -75,7 +75,9 @@ int main(int argc, char** argv) {
 	/* Parse config-file args */
 	if (args.config_filename != NULL) {
 		args_create(&var_map);
-		args_parse_ini(var_map, &args);
+		if (args_parse_ini(var_map, &args)) {
+			exit(0);
+		}
 	}
 
 	/* Parse the rest of the command-line args */
