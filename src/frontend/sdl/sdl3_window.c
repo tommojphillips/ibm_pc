@@ -121,7 +121,7 @@ int window_instance_open(WINDOW_INSTANCE* instance) {
 	}
 
 	/* init window */
-	instance->window = SDL_CreateWindow(instance->title, instance->transform.w, instance->transform.h, SDL_WINDOW_RESIZABLE);
+	instance->window = SDL_CreateWindow(instance->title, instance->transform.w, instance->transform.h, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
 	if (instance->window == NULL) {
 		dbg_print("[WINDOW] Failed to open window instance. Could not create window: %s\n", SDL_GetError());
 		return 1;
