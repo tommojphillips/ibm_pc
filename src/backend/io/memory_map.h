@@ -21,7 +21,7 @@ typedef struct MEMORY_MAP {
 	uint32_t mem_size;
 } MEMORY_MAP;
 
-/* Creates a memory map; allocates memory for the mregions, memory buffer
+/* Creates a memory map; allocates memory for the memory regions, memory buffer
 	map:	      the map instance
 	buffer_size:  the size of the memory buffer
 	region_count: the number of memory regions in the memory map
@@ -53,13 +53,13 @@ int memory_map_validate(MEMORY_MAP* map);
 
 /* --- Memory Region --- */
 
-/* Memory region has no flags */
+/* Memory region no flags */
 #define MREGION_FLAG_NONE            0x00
 
-/* Memory region is write protected */
+/* Memory region write protected */
 #define MREGION_FLAG_WRITE_PROTECTED 0x01
 
-/* Memory region is enabled */
+/* Memory region enabled */
 #define MREGION_FLAG_ENABLED         0x02
 
  /* Memory region has been removed; A new mregion can override this mregion */
@@ -73,37 +73,37 @@ typedef struct MEMORY_REGION {
 	uint32_t flags; /* flags for the mregion (MREGION_FLAG_XXX) */
 } MEMORY_REGION;
 
-/* Add a mregion to the memory map and enables it
+/* Add a memory region to the memory map and enables it
 	map:     the map instance
 	start:   the region start offset
 	size:    the region size
 	mask:    the region address mask
 	flags:   the region flags
-	Returns: -1 if error or the index of the added mregion on success */
+	Returns: -1 if error or the index of the added memory region on success */
 int memory_map_add_mregion(MEMORY_MAP* map, uint32_t start, uint32_t size, uint32_t mask, uint32_t flags);
 
-/* Remove a mregion from the memory map
+/* Remove a memory region from the memory map
 	map:     the map instance
 	index:   the region index
 	Returns: 1 if error or 0 on success */
 int memory_map_remove_mregion(MEMORY_MAP* map, int index);
 
-/* Enable a mregion in the memory map
+/* Enable a memory region in the memory map
 	map:     the map instance
 	index:   the region index
 	Returns: 1 if error or 0 on success */
 int memory_map_enable_mregion(MEMORY_MAP* map, int index);
 
-/* Disable a mregion in the memory map
+/* Disable a memory region in the memory map
 	map:     the map instance
 	index:   the region index
 	Returns: 1 if error or 0 on success */
 int memory_map_disable_mregion(MEMORY_MAP* map, int index);
 
-/* Get a mregion in the memory map
+/* Get a memory region in the memory map
 	map:     the map instance
 	index:   the region index
-	Returns: NULL if error or the mregion on success */
+	Returns: NULL if error or the memory region on success */
 MEMORY_REGION* memory_map_get_mregion(MEMORY_MAP* map, int i);
 
 #endif /* MEMORY_MAP_H */

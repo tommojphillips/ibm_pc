@@ -56,7 +56,7 @@ int memory_map_create(MEMORY_MAP* map, uint32_t buffer_size, int region_count) {
 		/* alloc mregions */
 		map->regions = calloc(region_count, sizeof(MEMORY_REGION));
 		if (map->regions == NULL) {
-			dbg_print("Failed to create memory map; Calloc failed. region_count = %x, region_size = %zu\n", region_count, sizeof(MEMORY_REGION));
+			dbg_print("[Memory Map] Failed to create memory map; Calloc failed. region_count = %x, region_size = %zu\n", region_count, sizeof(MEMORY_REGION));
 			return 1;
 		}
 		map->region_count = region_count;
@@ -65,14 +65,14 @@ int memory_map_create(MEMORY_MAP* map, uint32_t buffer_size, int region_count) {
 		/* alloc memory buffer */
 		map->mem = calloc(1, buffer_size);
 		if (map->mem == NULL) {
-			dbg_print("Failed to create memory map; Calloc failed. buffer_size = %x\n", buffer_size);
+			dbg_print("[Memory Map] Failed to create memory map; Calloc failed. buffer_size = %x\n", buffer_size);
 			return 1;
 		}
 		map->mem_size = buffer_size;
 
 		return 0;
 	}
-	dbg_print("Failed to create memory map; Map was NULL.\n");
+	dbg_print("[Memory Map] Failed to create memory map; Map was NULL.\n");
 	return 1;
 }
 void memory_map_destroy(MEMORY_MAP* map) {
@@ -103,7 +103,7 @@ uint8_t memory_map_read_byte(MEMORY_MAP* map, uint32_t address) {
 		}
 	}
 
-	dbg_print("reading from %x\n", address);
+	dbg_print("[Memory Map] reading from %x\n", address);
 	return 0;
 }
 void memory_map_write_byte(MEMORY_MAP* map, uint32_t address, uint8_t value) {
@@ -118,7 +118,7 @@ void memory_map_write_byte(MEMORY_MAP* map, uint32_t address, uint8_t value) {
 		}
 	}
 
-	dbg_print("writing %x to %x\n", value, address);
+	dbg_print("[Memory Map] writing %x to %x\n", value, address);
 }
 void memory_map_set_writeable_region(MEMORY_MAP* map, uint8_t value) {
 	for (int i = 0; i < map->region_index; ++i) {
@@ -133,7 +133,7 @@ void memory_map_set_writeable_region(MEMORY_MAP* map, uint8_t value) {
 
 int memory_map_validate(MEMORY_MAP* map) {
 	if (!map || !map->regions) {
-		dbg_print("Memory map not initialized.\n");
+		dbg_print("[Memory Map] not initialized.\n");
 		return 1;
 	}
 
@@ -186,7 +186,7 @@ int memory_map_add_mregion(MEMORY_MAP* map, uint32_t start, uint32_t size, uint3
 	if (index < 0) {
 		index = map->region_index;
 		if (index >= map->region_count) {
-			dbg_print("Failed to add mregion; Index out of range. start = %x, size = %x, mask = %x, flags = %x\n", start, size, mask, flags);
+			dbg_print("[Memory Map] Failed to add mregion; Index out of range. start = %x, size = %x, mask = %x, flags = %x\n", start, size, mask, flags);
 			return -1;
 		}
 		map->region_index++;
@@ -206,7 +206,7 @@ int memory_map_remove_mregion(MEMORY_MAP* map, int index) {
 		map->regions[index].flags = MREGION_FLAG_REMOVED;
 		return 0;
 	}
-	dbg_print("Failed to remove mregion; Index out of range. index = %d\n", index);
+	dbg_print("[Memory Map] Failed to remove mregion; Index out of range. index = %d\n", index);
 	return 1;
 }
 int memory_map_enable_mregion(MEMORY_MAP* map, int index) {
@@ -214,7 +214,7 @@ int memory_map_enable_mregion(MEMORY_MAP* map, int index) {
 		map->regions[index].flags |= MREGION_FLAG_ENABLED;
 		return 0;
 	}
-	dbg_print("Failed to enable mregion; Index out of range or mregion removed. index = %d, removed = %x\n", index, IS_REMOVED(index));
+	dbg_print("[Memory Map] Failed to enable mregion; Index out of range or mregion removed. index = %d, removed = %x\n", index, IS_REMOVED(index));
 	return 1;
 }
 int memory_map_disable_mregion(MEMORY_MAP* map, int index) {
@@ -222,19 +222,19 @@ int memory_map_disable_mregion(MEMORY_MAP* map, int index) {
 		map->regions[index].flags &= ~MREGION_FLAG_ENABLED;
 		return 0;
 	}
-	dbg_print("Failed to disable mregion; Index out of range or mregion removed. index = %d, removed = %x\n", index, IS_REMOVED(index));
+	dbg_print("[Memory Map] Failed to disable mregion; Index out of range or mregion removed. index = %d, removed = %x\n", index, IS_REMOVED(index));
 	return 1;
 }
 
 MEMORY_REGION* memory_map_get_mregion(MEMORY_MAP* map, int i) {
 
 	if (!IS_IN_RANGE(i, 0, map->region_index)) {
-		dbg_print("Failed to get mregion; Index out of range. index = %x\n", i);
+		dbg_print("[Memory Map] Failed to get mregion; Index out of range. index = %x\n", i);
 		return NULL;
 	}
 
 	if (IS_REMOVED(i)) {
-		dbg_print("Failed to get mregion; mregion has been removed. index = %x\n", i);
+		dbg_print("[Memory Map] Failed to get mregion; mregion has been removed. index = %x\n", i);
 		return NULL;
 	}
 
