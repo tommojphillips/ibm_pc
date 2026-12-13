@@ -17,6 +17,7 @@ set "platform=x64"
 set "config=release"
 set "output_dir=release\"
 set "ini=%output_dir%ibm_pc.ini"
+set "imgui=%output_dir%imgui.ini"
 
 if not "%~1" == "" (
     set "platform=%~1"
@@ -41,7 +42,8 @@ xcopy /q "fonts\" "%output_dir%fonts\" >nul
 
 mkdir "%output_dir%roms\"
 
-call scripts\make_ini.bat %ini%
+call scripts\make_ibm_pc_config.bat %ini%
+call scripts\make_imgui_config.bat %imgui%
 
 exit /b 0
 
